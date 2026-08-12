@@ -4,8 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>National Skill Collaboration Academy — Learn. Build. Get Hired.</title>
-<meta name="description" content="National Skill Collaboration Academy turns unfinished degrees and untested skills into job-ready proof — through real builds, real cohorts, and real hiring partners.">
+<meta name="description" content="National Skill Collaboration Academy turns unfinished degrees and untested skills into job-ready proof for students across India — through real builds, real cohorts, and real hiring partners.">
 <meta name="theme-color" content="#0A1442">
+<meta name="geo.region" content="IN">
+<meta name="geo.placename" content="India">
 
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -76,6 +78,43 @@
   :focus-visible{outline:2px solid var(--blue-400);outline-offset:3px;}
   #bridge,#how,#programs,#outcomes,#stories,#apply{scroll-margin-top:76px;}
 
+  /* ---------- SCROLL PROGRESS ---------- */
+  #scrollProgress{
+    position:fixed;top:0;left:0;height:3px;width:0%;
+    background:linear-gradient(90deg,var(--blue-600),var(--blue-400),var(--blue-300));
+    z-index:200;transition:width .1s linear;
+  }
+
+  /* ---------- INDIA BADGE ---------- */
+  .india-badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.16);
+    padding:7px 16px 7px 8px;border-radius:999px;
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.05em;
+    color:var(--slate-300);margin-bottom:26px;
+  }
+  .india-badge .flag{
+    display:inline-flex;width:18px;height:18px;border-radius:50%;overflow:hidden;flex-shrink:0;
+    flex-direction:column;
+  }
+  .india-badge .flag span{flex:1;}
+  .india-badge .flag span:nth-child(1){background:#FF9933;}
+  .india-badge .flag span:nth-child(2){background:#fff;}
+  .india-badge .flag span:nth-child(3){background:#138808;}
+
+  /* ---------- BACK TO TOP ---------- */
+  #backToTop{
+    position:fixed;bottom:26px;right:26px;z-index:150;
+    width:46px;height:46px;border-radius:50%;
+    background:var(--navy-900);color:#fff;border:none;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;transform:translateY(12px) scale(.9);pointer-events:none;
+    transition:opacity .3s var(--ease), transform .3s var(--ease), background .2s;
+    box-shadow:0 10px 26px -8px rgba(10,20,66,0.5);
+  }
+  #backToTop.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;}
+  #backToTop:hover{background:var(--blue-500);}
+
   /* ---------- NAV ---------- */
   header{
     position:sticky;top:0;z-index:50;
@@ -92,8 +131,13 @@
   .brand-word .l2{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14.5px;color:var(--navy-900);letter-spacing:0.01em;}
   .brand-word .l3{font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:9.5px;letter-spacing:0.22em;color:var(--slate-500);margin-top:2px;}
   .nav-links{display:flex;gap:34px;align-items:center;}
-  .nav-links a{font-size:14px;font-weight:500;color:var(--navy-900);opacity:0.8;transition:opacity .2s;}
-  .nav-links a:hover{opacity:1;}
+  .nav-links a:not(.btn){position:relative;font-size:14px;font-weight:500;color:var(--navy-900);opacity:0.8;transition:opacity .2s;}
+  .nav-links a:not(.btn)::after{
+    content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;
+    background:var(--blue-500);transition:width .25s var(--ease);
+  }
+  .nav-links a:not(.btn):hover{opacity:1;}
+  .nav-links a:not(.btn):hover::after{width:100%;}
   .mobile-panel{
     display:none;
     position:absolute;top:100%;left:0;right:0;
@@ -109,8 +153,12 @@
     font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent;
     transition:transform .25s var(--ease), box-shadow .25s var(--ease), background .25s;
   }
-  .btn-primary{background:var(--navy-900);color:#fff;}
+  .btn-primary{background:var(--navy-900);color:#fff;animation:pulseGlow 3.2s ease-in-out infinite;}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 24px -8px rgba(10,20,66,0.45);}
+  @keyframes pulseGlow{
+    0%,100%{box-shadow:0 0 0 0 rgba(45,109,251,0.35);}
+    50%{box-shadow:0 0 0 7px rgba(45,109,251,0);}
+  }
   .btn-ghost{border-color:rgba(10,20,66,0.18);color:var(--navy-900);}
   .btn-ghost:hover{border-color:var(--navy-900);}
   .btn-onDark{background:var(--blue-500);color:#fff;}
@@ -126,8 +174,27 @@
     color:#fff;
     overflow:hidden;
     padding:90px 0 0;
+    position:relative;
   }
-  .hero-inner{max-width:1200px;margin:0 auto;padding:0 32px;text-align:center;display:flex;flex-direction:column;align-items:center;}
+  .hero-blob{
+    position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;
+    animation:floatBlob 14s ease-in-out infinite;
+  }
+  .hero-blob.b1{width:420px;height:420px;background:radial-gradient(circle,var(--blue-500),transparent 70%);top:-140px;left:-120px;animation-delay:0s;}
+  .hero-blob.b2{width:360px;height:360px;background:radial-gradient(circle,var(--blue-400),transparent 70%);top:60px;right:-140px;animation-delay:-5s;}
+  .hero-blob.b3{width:300px;height:300px;background:radial-gradient(circle,#4B6EF5,transparent 70%);bottom:-160px;left:38%;animation-delay:-9s;}
+  @keyframes floatBlob{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(30px,-24px) scale(1.08);}
+  }
+  .scroll-cue{
+    display:flex;flex-direction:column;align-items:center;gap:6px;
+    margin:46px auto 0;opacity:.6;
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.14em;color:var(--slate-300);
+  }
+  .scroll-cue .arrow{width:14px;height:14px;border-right:2px solid var(--slate-300);border-bottom:2px solid var(--slate-300);transform:rotate(45deg);animation:bounceDown 1.8s ease-in-out infinite;}
+  @keyframes bounceDown{0%,100%{transform:rotate(45deg) translate(0,0);}50%{transform:rotate(45deg) translate(4px,4px);}}
+  .hero-inner{max-width:1200px;margin:0 auto;padding:0 32px;text-align:center;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2;}
   .hero h1{
     font-size:clamp(38px,5.6vw,72px);
     font-weight:700;
@@ -145,13 +212,17 @@
   }
   .hero-ctas{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;justify-content:center;}
   .hero-stats{
-    display:flex;gap:0;margin:64px auto 0;max-width:760px;width:100%;
-    border-top:1px solid rgba(255,255,255,0.12);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:60px auto 0;max-width:760px;width:100%;
   }
-  .hero-stats div{flex:1;padding:26px 10px 0;text-align:center;border-right:1px solid rgba(255,255,255,0.12);}
-  .hero-stats div:last-child{border-right:none;}
-  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3vw,32px);font-weight:700;color:#fff;}
-  .stat-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--slate-300);margin-top:6px;text-transform:uppercase;}
+  .stat-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:16px;padding:24px 14px;text-align:center;
+    transition:transform .3s var(--ease), background .3s, border-color .3s;
+  }
+  .stat-card:hover{transform:translateY(-4px);background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.24);}
+  .stat-num{font-family:'Space Grotesk',sans-serif;font-size:clamp(24px,3.2vw,34px);font-weight:700;color:#fff;font-variant-numeric:tabular-nums;}
+  .stat-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;color:var(--slate-300);margin-top:8px;text-transform:uppercase;}
 
   /* bridge graphic */
   .bridge-wrap{width:100%;margin-top:60px;position:relative;}
@@ -192,6 +263,8 @@
   }
   .act-card:nth-child(2) .act-icon{background:linear-gradient(135deg,var(--blue-600),var(--blue-400));}
   .act-card:nth-child(3) .act-icon{background:linear-gradient(135deg,#0E2E9C,var(--blue-500));}
+  .tilt{will-change:transform;transition:transform .15s ease-out, opacity .7s var(--ease), box-shadow .2s;}
+  .tilt:hover{box-shadow:0 26px 50px -18px rgba(10,20,66,0.28);}
 
   /* ---------- HOW IT WORKS ---------- */
   .steps{padding:110px 0;background:var(--navy-950);color:#fff;}
@@ -227,10 +300,16 @@
   .prog-meta{display:flex;gap:16px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--slate-500);border-top:1px solid var(--line);padding-top:16px;}
 
   /* ---------- STATS BAND ---------- */
-  .statsband{background:var(--navy-900);color:#fff;padding:64px 0;}
+  .statsband{background:var(--navy-900);color:#fff;padding:80px 0;}
   .statsband .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center;}
-  .sb-num{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.4vw,40px);font-weight:700;background:linear-gradient(100deg,#fff,var(--blue-300));-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .sb-label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--slate-300);margin-top:8px;letter-spacing:.05em;text-transform:uppercase;}
+  .sb-card{
+    background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);
+    border-radius:18px;padding:32px 16px;
+    transition:transform .3s var(--ease), background .3s, border-color .3s;
+  }
+  .sb-card:hover{transform:translateY(-6px);background:rgba(255,255,255,0.07);border-color:rgba(255,255,255,0.22);}
+  .sb-num{font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.4vw,40px);font-weight:700;background:linear-gradient(100deg,#fff,var(--blue-300));-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums;}
+  .sb-label{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--slate-300);margin-top:10px;letter-spacing:.05em;text-transform:uppercase;}
 
   /* ---------- TESTIMONIALS ---------- */
   .stories{padding:120px 0;background:var(--ice-50);}
@@ -244,12 +323,23 @@
   .story-person div p:first-child{font-weight:600;font-size:14px;}
   .story-person div p:last-child{font-size:12.5px;color:var(--slate-500);margin-top:2px;}
 
-  /* ---------- PARTNERS ---------- */
-  .partners{padding:70px 0 100px;background:var(--ice-50);}
-  .partners p.label{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--slate-500);text-transform:uppercase;margin-bottom:36px;}
-  .partner-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:30px;opacity:.7;}
-  .partner-row span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;color:var(--navy-800);letter-spacing:-0.01em;}
-  .partner-contact{text-align:center;margin-top:40px;font-size:14px;color:var(--slate-500);opacity:1;}
+  /* ---------- PARTNERS / MARQUEE ---------- */
+  .partners{padding:70px 0 100px;background:var(--ice-50);overflow:hidden;}
+  .partners p.label{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.12em;color:var(--slate-500);text-transform:uppercase;margin-bottom:32px;}
+  .marquee{width:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+  .marquee-track{display:flex;width:max-content;gap:56px;animation:marqueeLeft 26s linear infinite;}
+  .marquee:hover .marquee-track{animation-play-state:paused;}
+  .marquee-track span{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:19px;color:var(--navy-800);letter-spacing:-0.01em;white-space:nowrap;opacity:.75;}
+  @keyframes marqueeLeft{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+  .marquee-track.reverse{animation-name:marqueeRight;}
+  @keyframes marqueeRight{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+  .cities-marquee .marquee-track span{
+    font-family:'IBM Plex Mono',monospace;font-weight:400;font-size:13px;color:var(--slate-500);
+    display:inline-flex;align-items:center;gap:8px;opacity:.9;
+  }
+  .cities-marquee .marquee-track span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blue-500);}
+  .cities-label{margin:44px 0 18px;}
+  .partner-contact{text-align:center;margin-top:44px;font-size:14px;color:var(--slate-500);opacity:1;}
   .partner-contact a{color:var(--blue-500);font-weight:600;border-bottom:1px solid rgba(45,109,251,0.3);}
   .partner-contact a:hover{border-color:var(--blue-500);}
 
@@ -283,26 +373,34 @@
     .menu-toggle{display:block;}
     .act-grid,.prog-grid,.story-grid{grid-template-columns:1fr;}
     .step-row{grid-template-columns:1fr 1fr;}
-    .statsband .wrap{grid-template-columns:1fr 1fr;row-gap:34px;}
+    .statsband .wrap{grid-template-columns:1fr 1fr;row-gap:20px;}
     .foot-top{grid-template-columns:1fr 1fr;}
-    .hero-stats{flex-wrap:wrap;}
-    .hero-stats div{flex:1 1 45%;border-right:none;border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:18px;}
+    .hero-stats{grid-template-columns:1fr 1fr;}
+    .hero-stats .stat-card:last-child{grid-column:1 / -1;}
   }
   @media (max-width:560px){
     .wrap,.hero-inner{padding-left:20px;padding-right:20px;}
     .step-row{grid-template-columns:1fr;}
     .cta-band{margin-left:16px;margin-right:16px;padding:56px 24px;}
     .foot-top{grid-template-columns:1fr;}
+    .hero-stats{grid-template-columns:1fr;}
+    .hero-stats .stat-card:last-child{grid-column:auto;}
+    #backToTop{right:16px;bottom:16px;}
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important;animation:none !important;}
     .plank,.act-card,.step,.prog-card{opacity:1 !important;transform:none !important;}
     .deckline{stroke-dashoffset:0 !important;}
     .cable,.node-glow{opacity:1 !important;}
+    .marquee-track{animation:none !important;}
+    .hero-blob{display:none;}
+    .tilt{transform:none !important;}
   }
 </style>
 </head>
 <body>
+
+<div id="scrollProgress"></div>
 
 <header>
   <div class="nav">
@@ -336,23 +434,31 @@
 
   <!-- HERO -->
   <section class="hero">
+    <div class="hero-blob b1"></div>
+    <div class="hero-blob b2"></div>
+    <div class="hero-blob b3"></div>
     <div class="hero-inner">
+      <div class="india-badge">
+        <span class="flag"><span></span><span></span><span></span></span>
+        Built for students across India
+      </div>
       <div class="eyebrow" style="color:var(--blue-300)">Learn. Build. Get Hired.</div>
       <h1>Cross the bridge from classroom to career.</h1>
-      <p class="lead">Half a degree and zero proof of skill won't get you hired. We turn unfinished credentials into shipped work, real teams, and job offers — one skill block at a time.</p>
+      <p class="lead">Half a degree and zero proof of skill won't get you hired. We turn unfinished credentials into shipped work, real teams, and job offers — one skill block at a time, for students all over India.</p>
       <div class="hero-ctas">
         <a href="#apply" class="btn btn-onDark">Start Your Track</a>
         <a href="#how" class="btn btn-ghostDark">See how it works</a>
       </div>
       <div class="hero-stats">
-        <div><div class="stat-num">92%</div><div class="stat-label">Placed in 6 months</div></div>
-        <div><div class="stat-num">40+</div><div class="stat-label">Hiring partners</div></div>
-        <div><div class="stat-num">6,200</div><div class="stat-label">Graduates hired</div></div>
+        <div class="stat-card"><div class="stat-num" data-count="92" data-suffix="%">0</div><div class="stat-label">Placed in 6 months</div></div>
+        <div class="stat-card"><div class="stat-num" data-count="40" data-suffix="+">0</div><div class="stat-label">Hiring partners</div></div>
+        <div class="stat-card"><div class="stat-num" data-count="6200" data-suffix="">0</div><div class="stat-label">Graduates hired</div></div>
       </div>
+      <div class="scroll-cue"><span>SCROLL</span><span class="arrow"></span></div>
     </div>
 
     <div class="bridge-wrap wrap" id="heroBridge">
-      <svg viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of a bridge made of skill blocks connecting a stuck graduate to a hired professional">
+      <svg id="bridgeParallax" viewBox="0 0 1200 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram of a bridge made of skill blocks connecting a stuck graduate to a hired professional">
         <defs>
           <linearGradient id="deckGrad" x1="60" y1="0" x2="1140" y2="0" gradientUnits="userSpaceOnUse">
             <stop offset="0" stop-color="#3B4B8C"/>
@@ -413,7 +519,7 @@
       </div>
       <div class="act-grid">
 
-        <div class="act-card">
+        <div class="act-card tilt">
           <div class="act-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3v9m0 0-3-3m3 3 3-3M5 21h14" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
@@ -422,7 +528,7 @@
           <p>An incomplete degree, a resume with no proof behind it, and a job market that wants evidence, not transcripts. Most graduates stall right here — qualified on paper, untested everywhere else.</p>
         </div>
 
-        <div class="act-card">
+        <div class="act-card tilt">
           <div class="act-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 17h4v-4H3v4Zm7 0h4V9h-4v8Zm7 0h4V5h-4v12Z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
           </div>
@@ -431,7 +537,7 @@
           <p>Cohort by cohort, plank by plank: cloud, data, AI, product, security. Each block is a real project, reviewed by mentors and hiring partners — not a lecture you forget by Friday.</p>
         </div>
 
-        <div class="act-card">
+        <div class="act-card tilt">
           <div class="act-icon">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m5 13 4 4L19 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
@@ -449,7 +555,7 @@
     <div class="wrap">
       <div class="steps-top">
         <h2>Four steps, one bridge, no detours.</h2>
-        <p>Every track runs on the same structure — because the structure is what makes the outcome repeatable.</p>
+        <p>Every track runs on the same structure — because the structure is what makes the outcome repeatable, in every city across India.</p>
       </div>
       <div class="step-row">
         <div class="step">
@@ -485,42 +591,42 @@
       </div>
       <div class="prog-grid">
 
-        <div class="prog-card">
+        <div class="prog-card tilt">
           <div class="tag">Track 01</div>
           <h3>Cloud &amp; DevOps</h3>
           <p>Provision, deploy, and monitor real infrastructure across AWS, Azure, and GCP inside live team sprints.</p>
           <div class="prog-meta"><span>16 WEEKS</span><span>COHORT</span></div>
         </div>
 
-        <div class="prog-card">
+        <div class="prog-card tilt">
           <div class="tag">Track 02</div>
           <h3>Data &amp; Analytics</h3>
           <p>Pipelines, dashboards, and decision-ready reporting built on datasets sourced from partner companies.</p>
           <div class="prog-meta"><span>14 WEEKS</span><span>COHORT</span></div>
         </div>
 
-        <div class="prog-card">
+        <div class="prog-card tilt">
           <div class="tag">Track 03</div>
           <h3>AI / ML Engineering</h3>
           <p>Ship applied models end to end — from data prep through deployment — mentored by working ML engineers.</p>
           <div class="prog-meta"><span>18 WEEKS</span><span>COHORT</span></div>
         </div>
 
-        <div class="prog-card">
+        <div class="prog-card tilt">
           <div class="tag">Track 04</div>
           <h3>Product Design</h3>
           <p>Research, prototype, and ship a full product surface with a cross-functional team, critique-first.</p>
           <div class="prog-meta"><span>12 WEEKS</span><span>COHORT</span></div>
         </div>
 
-        <div class="prog-card">
+        <div class="prog-card tilt">
           <div class="tag">Track 05</div>
           <h3>Full-Stack Development</h3>
           <p>Design, build, and deploy production web applications with the same stack our hiring partners run on.</p>
           <div class="prog-meta"><span>16 WEEKS</span><span>COHORT</span></div>
         </div>
 
-        <div class="prog-card">
+        <div class="prog-card tilt">
           <div class="tag">Track 06</div>
           <h3>Cybersecurity</h3>
           <p>Threat modeling, incident response, and infrastructure hardening through simulated live-fire exercises.</p>
@@ -534,10 +640,10 @@
   <!-- STATS BAND -->
   <section class="statsband" id="outcomes">
     <div class="wrap">
-      <div><div class="sb-num">92%</div><div class="sb-label">Placed within 6 months</div></div>
-      <div><div class="sb-num">$71K</div><div class="sb-label">Median starting salary</div></div>
-      <div><div class="sb-num">40+</div><div class="sb-label">Active hiring partners</div></div>
-      <div><div class="sb-num">4.8/5</div><div class="sb-label">Graduate satisfaction</div></div>
+      <div class="sb-card"><div class="sb-num" data-count="92" data-suffix="%">0</div><div class="sb-label">Placed within 6 months</div></div>
+      <div class="sb-card"><div class="sb-num" data-count="7.2" data-prefix="₹" data-suffix=" LPA" data-decimals="1">0</div><div class="sb-label">Median starting salary</div></div>
+      <div class="sb-card"><div class="sb-num" data-count="40" data-suffix="+">0</div><div class="sb-label">Active hiring partners</div></div>
+      <div class="sb-card"><div class="sb-num" data-count="4.8" data-suffix="/5" data-decimals="1">0</div><div class="sb-label">Graduate satisfaction</div></div>
     </div>
   </section>
 
@@ -550,27 +656,27 @@
       </div>
       <div class="story-grid">
 
-        <div class="story">
+        <div class="story tilt">
           <q>I had a half-finished degree and no idea how to prove I could actually build anything. Six months later I was reviewing pull requests for a living.</q>
           <div class="story-person">
             <div class="avatar"></div>
-            <div><p>Ritika Sharma</p><p>Cloud &amp; DevOps, hired at a fintech startup</p></div>
+            <div><p>Ritika Sharma</p><p>Cloud &amp; DevOps, hired at a fintech startup · Bengaluru</p></div>
           </div>
         </div>
 
-        <div class="story">
+        <div class="story tilt">
           <q>The mentors reviewed my work like I already worked there. That's the difference — nobody was grading me, they were preparing me.</q>
           <div class="story-person">
             <div class="avatar"></div>
-            <div><p>Devansh Rao</p><p>AI/ML Engineering, hired at a data platform</p></div>
+            <div><p>Devansh Rao</p><p>AI/ML Engineering, hired at a data platform · Hyderabad</p></div>
           </div>
         </div>
 
-        <div class="story">
+        <div class="story tilt">
           <q>I walked in overwhelmed and walked out with three offers. The cohort felt like a team, not a classroom.</q>
           <div class="story-person">
             <div class="avatar"></div>
-            <div><p>Ananya Iyer</p><p>Product Design, hired at an enterprise SaaS company</p></div>
+            <div><p>Ananya Iyer</p><p>Product Design, hired at an enterprise SaaS company · Pune</p></div>
           </div>
         </div>
 
@@ -582,14 +688,23 @@
   <section class="partners">
     <div class="wrap">
       <p class="label">Graduates hired at companies including</p>
-      <div class="partner-row">
-        <span>Orbit&nbsp;Labs</span>
-        <span>Nimbus&nbsp;Tech</span>
-        <span>Vertex&nbsp;Systems</span>
-        <span>Halo&nbsp;Data</span>
-        <span>Atlas&nbsp;Cloud</span>
-        <span>Forge&nbsp;Digital</span>
+    </div>
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>Orbit&nbsp;Labs</span><span>Nimbus&nbsp;Tech</span><span>Vertex&nbsp;Systems</span><span>Halo&nbsp;Data</span><span>Atlas&nbsp;Cloud</span><span>Forge&nbsp;Digital</span>
+        <span>Orbit&nbsp;Labs</span><span>Nimbus&nbsp;Tech</span><span>Vertex&nbsp;Systems</span><span>Halo&nbsp;Data</span><span>Atlas&nbsp;Cloud</span><span>Forge&nbsp;Digital</span>
       </div>
+    </div>
+    <div class="wrap">
+      <p class="label cities-label">Cohorts running across</p>
+    </div>
+    <div class="marquee cities-marquee">
+      <div class="marquee-track reverse">
+        <span>Bengaluru</span><span>Hyderabad</span><span>Pune</span><span>Gurugram</span><span>Mumbai</span><span>Chennai</span><span>Delhi&nbsp;NCR</span><span>Kolkata</span>
+        <span>Bengaluru</span><span>Hyderabad</span><span>Pune</span><span>Gurugram</span><span>Mumbai</span><span>Chennai</span><span>Delhi&nbsp;NCR</span><span>Kolkata</span>
+      </div>
+    </div>
+    <div class="wrap">
       <p class="partner-contact">Want to hire our graduates or bring your company on as a partner? Write to <a href="mailto:website-admin@nscacademy.in?subject=Partnership%20Inquiry">website-admin@nscacademy.in</a></p>
     </div>
   </section>
@@ -615,7 +730,7 @@
             <span class="l3">ACADEMY</span>
           </span>
         </a>
-        <p class="foot-tagline">Learn. Build. Get Hired. — a bridge from unfinished degrees to proven, hireable skill.</p>
+        <p class="foot-tagline">Learn. Build. Get Hired. — a bridge from unfinished degrees to proven, hireable skill, built for students across India.</p>
       </div>
       <div class="foot-col">
         <p class="h">Programs</p>
@@ -646,7 +761,12 @@
   </div>
 </footer>
 
+<button id="backToTop" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 19V5M12 5l-7 7M12 5l7 7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
 <script>
+  /* ---- reveal-on-scroll ---- */
   const io = new IntersectionObserver((entries)=>{
     entries.forEach(e=>{
       if(e.isIntersecting){ e.target.classList.add('in-view'); }
@@ -654,6 +774,7 @@
   },{threshold:0.25});
   document.querySelectorAll('.bridge-wrap, .act-card, .step, .prog-card').forEach(el=>io.observe(el));
 
+  /* ---- mobile menu ---- */
   const menuToggle = document.getElementById('menuToggle');
   const mobilePanel = document.getElementById('mobilePanel');
   menuToggle.addEventListener('click', ()=>{
@@ -666,6 +787,78 @@
       menuToggle.setAttribute('aria-expanded','false');
     });
   });
+
+  /* ---- scroll progress bar ---- */
+  const progressBar = document.getElementById('scrollProgress');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function updateProgress(){
+    const h = document.documentElement;
+    const scrolled = h.scrollTop;
+    const height = h.scrollHeight - h.clientHeight;
+    progressBar.style.width = height > 0 ? (scrolled / height * 100) + '%' : '0%';
+  }
+  document.addEventListener('scroll', updateProgress, {passive:true});
+  updateProgress();
+
+  /* ---- back to top ---- */
+  const backToTop = document.getElementById('backToTop');
+  document.addEventListener('scroll', ()=>{
+    backToTop.classList.toggle('show', window.scrollY > 700);
+  }, {passive:true});
+  backToTop.addEventListener('click', ()=> window.scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'}));
+
+  /* ---- hero bridge parallax ---- */
+  const bridgeSvg = document.getElementById('bridgeParallax');
+  if(bridgeSvg && !reduceMotion){
+    document.addEventListener('scroll', ()=>{
+      const offset = Math.min(window.scrollY * 0.06, 40);
+      bridgeSvg.style.transform = `translateY(${offset}px)`;
+    }, {passive:true});
+  }
+
+  /* ---- count-up numbers ---- */
+  function formatCount(value, decimals, prefix, suffix){
+    let num = decimals ? value.toFixed(decimals) : Math.round(value).toLocaleString('en-IN');
+    return (prefix||'') + num + (suffix||'');
+  }
+  function animateCount(el){
+    const target = parseFloat(el.dataset.count);
+    const decimals = parseInt(el.dataset.decimals || '0', 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    if(reduceMotion){ el.textContent = formatCount(target, decimals, prefix, suffix); return; }
+    const duration = 1400;
+    const start = performance.now();
+    function tick(now){
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = formatCount(target * eased, decimals, prefix, suffix);
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const countEls = document.querySelectorAll('[data-count]');
+  const countIO = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ animateCount(e.target); countIO.unobserve(e.target); }
+    });
+  },{threshold:0.4});
+  countEls.forEach(el=>countIO.observe(el));
+
+  /* ---- tilt cards ---- */
+  if(!reduceMotion && window.matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.tilt').forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${(-y*6).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', ()=>{
+        card.style.transform = '';
+      });
+    });
+  }
 </script>
 
 </body>
